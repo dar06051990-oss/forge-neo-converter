@@ -53,9 +53,14 @@ This Forge Neo extension ports that workflow into a native Forge Neo tab and adj
 
 Quantized formats require `comfy-kitchen`. `int4_convrot` and `w4a8_convrot` additionally require a current Forge Neo/comfy-kitchen build that provides their respective layouts.
 
-## Experimental W6A8 (v1.0.1)
+## W6A8 ConvRot and new model profiles (v1.0.2)
 
-Initial implementation tested only on Qwen-Image 2.1: 13.25 GB to 5.26 GB, 193 converted layers. Other architectures have not been tested. The merged upstream implementation has not yet been retested on GPU. Keep your original checkpoint. W6A8 requires native 6-bit support in the installed comfy-kitchen and aborts on failed preflight or quantization.
+- Corrected W6A8 eligibility for rectangular linear layers: the input width must be aligned to the ConvRot group size (256), but the output width only has a minimum of 64.
+- Extended native W6A8 preflight to square and rectangular shapes.
+- Added dedicated **MOSS** (native MOSS-Image Base/SFT/Turbo) and **MiniMax H3** (native H3 video and H3 Image) model profiles. Only recognized main-block projections are selected for quantization; protected tensors retain their original precision.
+- Added explicit errors for incompatible checkpoints or zero converted layers, and regression tests for these profiles and W6A8 export.
+
+These changes match the code accepted in [upstream PR #7](https://github.com/abzaloff/forge-neo-converter/pull/7). W6A8 remains experimental and requires native 6-bit support in the installed comfy-kitchen. Compatibility, generation quality and speed vary by checkpoint and runtime. Keep the original checkpoint and compare results before replacing your models.
 
 ## Qwen-Image 2.1: Community Test Notes
 

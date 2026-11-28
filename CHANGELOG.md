@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.2 — Experimental pre-release (2026-11-28)
+
+- Add dedicated MOSS and MiniMax H3 (video and image) model profiles with main-block projection allowlists and source dtype preservation.
+- Fix W6A8 rectangular layer eligibility and extend preflight coverage to multiple output widths.
+- Reject mismatched profiles and conversions with no compatible layers without writing output.
+- Include regression tests for model profiles, rectangular W6A8 export, and optional real CUDA integration.
+- Synchronize conversion changes accepted in upstream PR #7. W6A8 remains experimental.
+
 ## v1.0.1 — Experimental pre-release (2026-11-25)
 
 - Native packed W6A8 ConvRot export with compatibility preflight and explicit errors.
