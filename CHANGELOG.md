@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.0.2 — Experimental pre-release (2026-11-28)
+## v1.0.2 — Release (2026-11-28)
 
 - Add dedicated MOSS and MiniMax H3 (video and image) model profiles with main-block projection allowlists and source dtype preservation.
 - Fix W6A8 rectangular layer eligibility and extend preflight coverage to multiple output widths.

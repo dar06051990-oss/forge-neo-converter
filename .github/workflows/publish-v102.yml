@@ -1,4 +1,4 @@
-name: Publish v1.0.2 prerelease
+name: Publish v1.0.2 release
 on:
   push:
     branches: [main]
@@ -10,13 +10,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Publish prerelease
+      - name: Promote existing v1.0.2 to latest
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v1.0.2 >/dev/null 2>&1; then
-            echo "Release v1.0.2 already exists."
-          else
-            gh release create v1.0.2 --target "$GITHUB_SHA" --title "Forge Neo Converter v1.0.2 (Experimental)" --prerelease --notes-file RELEASE_NOTES.md
-          fi
+          gh release edit v1.0.2 --title "Forge Neo Converter v1.0.2" --prerelease=false --latest
